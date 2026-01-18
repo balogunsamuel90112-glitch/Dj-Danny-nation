@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking | DJ Dannzy Nation</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #000;
+      color: #fff;
+    }
+
+    nav {
+      background: #000;
+      border-bottom: 2px solid gold;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: gold;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 600px;
+      margin: auto;
+      text-align: center;
+    }
+
+    h1 {
+      color: gold;
+      margin-bottom: 20px;
+    }
+
+    p {
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
+    }
+
+    textarea {
+      resize: none;
+      height: 100px;
+    }
+
+    .btn {
+      background: gold;
+      color: #000;
+      padding: 15px;
+      width: 100%;
+      border: none;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #aaa;
+      border-top: 1px solid gold;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="booking.html">Booking</a>
+</nav>
+
+<section>
+  <h1>Book DJ Dannzy Nation</h1>
+  <p>
+    Fill the form below and you will be redirected to WhatsApp
+    to complete your booking.
+  </p>
+
+  <form onsubmit="sendToWhatsApp(); return false;">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="tel" id="phone" placeholder="Phone Number" required>
+
+    <select id="service" required>
+      <option value="">Select Service</option>
+      <option>DJ for Event</option>
+      <option>Studio Recording</option>
+      <option>Mixing & Mastering</option>
+    </select>
+
+    <input type="date" id="date" required>
+
+    <textarea id="message" placeholder="Additional Message (optional)"></textarea>
+
+    <button class="btn" type="submit">SEND BOOKING</button>
+  </form>
+</section>
+
+<footer>
+  © 2026 DJ Dannzy Nation | All Rights Reserved
+</footer>
+
+<script>
+  function sendToWhatsApp() {
+    var name = document.getElementById("name").value;
+    var phone = document.getElementById("phone").value;
+    var service = document.getElementById("service").value;
+    var date = document.getElementById("date").value;
+    var message = document.getElementById("message").value;
+
+    var text =
+      "Hello DJ Dannzy Nation,%0A%0A" +
+      "Name: " + name + "%0A" +
+      "Phone: " + phone + "%0A" +
+      "Service: " + service + "%0A" +
+      "Event/Session Date: " + date + "%0A" +
+      "Message: " + message;
+
+    var url = "https://wa.me/2348145114237?text=" + text;
+    window.open(url, "_blank");
+  }
+</script>
+
+</body>
+</html>
